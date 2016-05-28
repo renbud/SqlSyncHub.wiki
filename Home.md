@@ -13,31 +13,26 @@ Synopsis
 
 To copy a table’s data from a source to a target table, call the procedure SqlSync.CopyTable as follows:
 
-```
-EXEC SqlSync.CopyTable
-     @SourceTable = @SourceTable2or3or4PartName, @TargetTable = @TargetTable2Or3PartName
-```
+    EXEC SqlSync.CopyTable
+         @SourceTable = @SourceTable2or3or4PartName, @TargetTable = @TargetTable2Or3PartName
 
-Architecture
-============
+# Architecture
 
-Why use SQL Sync Hub
---------------------
+##Why use SQL Sync Hub
 
 Copying data from one table to another is a very common requirement, and there are many existing solutions. So why use SQL Sync Hub?
 
--   ### Zero Footprint on Source
+-   **Zero Footprint on Source**
 
 Solutions such as replication and solutions based on change tracking or change data capture require log reading agent at the source to detect and track changes. These solutions require administrative changes and schema changes to the source server and database. If you cannot make such changes, then you need a solution that simply reads the data and schema from the source. SQL Sync Hub is such a solution. It does not require administrative or write access to the source database. (It can, however, greatly improve performance to create a timestamp column on large source tables so that an incremental copy is done).
 
--   ### Automatic Column Matching
+-   **Automatic Column Matching**
 
 SQL Sync Hub automatically copies columns wherever the source column name matches the target. The metadata is queried at run-time, so schema changes are detected with each run. Any non-matching columns are ignored. Implicit SQL Server conversion occurs if the datatypes of source and target differ. This differs from typical ETL tools such as SSIS or Informatica which require a developer to match columns and code any conversions.
 
 *Warning*: SQL Sync Hub may not be suitable for copying large tables without a single column primary key. See Modes of Copy for details.
 
-Dependencies
-------------
+##Dependencies
 
 Both the source and target servers must be Microsoft SQL Server 2012 or later versions.
 
@@ -45,8 +40,7 @@ The source server may be SQL Azure or any on premise edition of SQL Server.
 
 The target server can be any on premise edition of SQL Server, but *cannot* be SQL Azure because Azure currently does not allow cross database access.
 
-Modes of Copy
--------------
+##Modes of Copy
 
 SQL Sync Hub automatically copies columns wherever the source column name matches the target. The metadata is queried at run-time, so schema changes are detected with each run. Any non-matching columns are ignored.
 
@@ -73,8 +67,7 @@ without a single column primary key. If the framework is forced to do a
 simple copy on a large table, then this could cause problems with
 performance, log use and stability.
 
-Feature Summary
----------------
+##Feature Summary
 
 -   Uses a *Source* and *Target* paradigm.
 
@@ -262,10 +255,10 @@ The main tool for observing the status is to query the table SqlSync.CopyTableCo
 |:---|:---|
 |TargetTable |Full name of the target table (key) |
 |LastCopySourceTable|Full name of the source table in the last call to _SqlSync.CopyTable_|
-|UseIncrementalCopy|1 Indicates that an incremental copy will be performed if a rowversion column is detected in the source metadata. If this value is changed to zero the framework will not perform an incremental copy, but will instead always perform a batch or simple copy.|
+|UseIncrementalCopy|1 Indicates that an incremental copy will be performed if a rowversion column is detected in the source metadata.<br>If this value is changed to zero the framework will not perform an incremental copy, but will instead always perform a batch or simple copy.|
 |LastCopyDateTime|Time of last call to _SqlSync.CopyTable_|
 |LastCopyMaxRowVersion | Source database maximum timestamp (@@DBTS) at start of last call to _SqlSync.CopyTable_|
-|IsOK | 1 indicates that the last call to _SqlSync.CopyTable_ was successful. 0 indicates that the last call to _SqlSync.CopyTable_ has an error or is in progress.|
+|IsOK | 1 indicates that the last call to _SqlSync.CopyTable_ was successful.<br>0 indicates that the last call to _SqlSync.CopyTable_ has an error or is in progress.|
 |Message | Shows the captured SQL error message if IsOK is 0. Otherwise null.|
 | CountSrc | The count of rows in _LastCopySourceTable_. The count is made by the most recent call to _SqlSync.ReconcileAllTables_ |
 | CountTrg | The count of rows in TargetTable. The count is made by the most recent call to SqlSync.ReconcileAllTables
