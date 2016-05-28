@@ -123,7 +123,10 @@ Three databases are involved:
 * The source database
 * The target database
 
-Create the SQL Sync Hub database by compiling the project and running the resultant DACPAC, or by running all the included scripts. (Later a pre-compiled DACPAC will be included, and a single SQL script for creation may be included).
+Create the SQL Sync Hub database by compiling the project and publishing to your server. The solution is a Visual Studio solution which creates a DACPAC when it is built.
+If you don't have Visual Studio you can use the SqlSyncHub.dacpac from the release folder by running  the _sqlpackage.exe_ utility specifying your server and the .dacpac file as parameters. The _sqlpackage_ utility comes with [SQL Server Data Tools](https://msdn.microsoft.com/en-us/library/mt204009.aspx)
+
+(Later releases may contain a single SQL script for creation).
 
 SQL Sync Hub framework does not provide any assistance for creating the source and target databases or tables. Tools such as Management Studio scripting or Red-Gate SQL Compare can be used to generate initial table structures in the target database.
 
@@ -284,4 +287,3 @@ This is a detailed log of operations. A record is created each time data is copi
 |OperationCode|Insert, Merge, Truncate, Delete or Error|
 |RowsAffected |Number of rows copied or deleted|
 |Message      |Error message where applicable|
-
