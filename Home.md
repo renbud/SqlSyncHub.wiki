@@ -257,29 +257,20 @@ CopyTableControl
 
 The main tool for observing the status is to query the table SqlSync.CopyTableControl. This table has one row for each target table that was ever a target in a call to SqlSync.CopyTable. The columns are:
 
-  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  TargetTable             Full name of the target table (key)
-  ----------------------- ----------------------------------------------------------------------------------------------------------------------------------------------
-  LastCopySourceTable     Full name of the sourvce table in the last call to SqlSync.CopyTable
 
-  UseIncrementalCopy      1 Indicates that an incremental copy will be performed if a rowversion column is detected in the source metadata.
-                          If this value is changed to zero the framework will not perform an incremental copy, but will instead always perform a batch or simple copy.
+| Column|Description|
+|:---|:---|
+|TargetTable |Full name of the target table (key) |
+|LastCopySourceTable|Full name of the source table in the last call to _SqlSync.CopyTable_|
+|UseIncrementalCopy|1 Indicates that an incremental copy will be performed if a rowversion column is detected in the source metadata. If this value is changed to zero the framework will not perform an incremental copy, but will instead always perform a batch or simple copy.|
+|LastCopyDateTime|Time of last call to _SqlSync.CopyTable_|
+|LastCopyMaxRowVersion | Source database maximum timestamp (@@DBTS) at start of last call to _SqlSync.CopyTable_|
+|IsOK | 1 indicates that the last call to _SqlSync.CopyTable_ was successful. 0 indicates that the last call to _SqlSync.CopyTable_ has an error or is in progress.|
+|Message | Shows the captured SQL error message if IsOK is 0. Otherwise null.|
+| CountSrc | The count of rows in _LastCopySourceTable_. The count is made by the most recent call to _SqlSync.ReconcileAllTables_ |
+| CountTrg | The count of rows in TargetTable. The count is made by the most recent call to SqlSync.ReconcileAllTables
+| LastCountDateTime | The time of the most recent call to SqlSync.ReconcileAllTables|
 
-  LastCopyDateTime        Time of last call to SqlSync.CopyTable
-
-  LastCopyMaxRowVersion   Source database maximum timestamp (@@DBTS) at start of last call to SqlSync.CopyTable
-
-  IsOK                    1 indicates that the last call to SqlSync.CopyTable was successful.\
-                          0 indicates that the last call to SqlSync.CopyTable has an error or is in progress.
-
-  Message                 Shows the captured SQL error message if IsOK is 0. Otherwise null.
-
-  CountSrc                The count of rows in LastCopySourceTable. The count is made by the most recent call to SqlSync.ReconcileAllTables
-
-  CountTrg                The count of rows in TargetTable. The count is made by the most recent call to SqlSync.ReconcileAllTables
-
-  LastCountDateTime       The time of the most recent call to SqlSync.ReconcileAllTables
-  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 A typical query to highlight potential problem
 
@@ -302,6 +293,5 @@ This is a detailed log of operations. A record is created each time data is copi
   OperationCode    Insert, Merge, Truncate, Delete or Error
   RowsAffected     Number of rows copied or deleted
   Message          Error message where applicable
-
 
 
