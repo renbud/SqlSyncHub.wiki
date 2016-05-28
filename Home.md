@@ -1,17 +1,17 @@
 Overview
 ========
-SQL Sync Hub is a framework for copying data from a source table to a target table.
+SQL Sync Hub is a framework for copying data from one SQL Server database to another.
 
 It can be used as an alternative to replication in cases where the replication agents cannot be configured, or where a simple framework with open source code is preferred.
 
-The framework is used by calling the CopyTable procedure for each table to be synchronised or copied. This replaces all data in the target table by default, but if the source table contains a rowversion (timestamp) column then an incremental *upsert* is performed. In order to keep things simple, CopyTable automatically copies columns wherever the source column name matches the target. There is no way to provide alternate column matching.
+The framework is used by calling the _SqlSync.CopyTable_ procedure for each table to be synchronised or copied. This replaces all data in the target table by default, but if the source table contains a rowversion (timestamp) column then an incremental *upsert* is performed. In order to keep things simple, _CopyTable_ automatically copies columns wherever the source column name matches the target. There is no way to provide alternate column matching.
 
-The framework is delivered in a SQL Server database that is installed on the target SQL Server. This database contains the CopyTable procedure as well as supporting procedures, functions and views.
+The framework is delivered in a SQL Server database that is installed on the target SQL Server. This database contains the _CopyTable_ procedure as well as supporting procedures, functions and views.
 
 Synopsis
 ========
 
-To copy a table’s data from a source to a target table, call the procedure SqlSync.CopyTable as follows:
+To copy a table’s data from a source to a target table, call the procedure _SqlSync.CopyTable_ as follows:
 
     EXEC SqlSync.CopyTable
          @SourceTable = @SourceTable2or3or4PartName, @TargetTable = @TargetTable2Or3PartName
@@ -194,9 +194,9 @@ Step 7: Log trimming
 Records build up in the SqlSync.CopyTableLog table.
 
 To prevent the table from growing too large you should schedule a call to a statement such as:
-```
-DELETE FROM SqlSync.CopyTableLog WHERE LogDateTime < DATEADD(MONTH,-6,GETDATE())
-```
+
+    DELETE FROM SqlSync.CopyTableLog WHERE LogDateTime < DATEADD(MONTH,-6,GETDATE())
+
 Step 7: Monitoring
 ------------------
 
@@ -204,7 +204,7 @@ To achieve peace of mind without constantly looking, the system should
 generate alerts if something is wrong.
 
 Read the Monitoring Guide and develop a monitoring strategy. It should
-be possible to adapt the sample EmailAlert procedure to suit your
+be possible to adapt the sample _SqlSyncDemo.EmailAlert_ procedure to suit your
 requirements.
 
 Monitoring Guide
@@ -242,11 +242,9 @@ Often these differences are expected and tolerated. To suppress a column so it i
 
 There is a procedure SqlSync.SchemaChangeDetectIgnoreAllCurrentDifferences which will cause any current differences to be ignored by any future selects from the view.
 
-Troubleshooting Guide
-=====================
+#Troubleshooting Guide
 
-CopyTableControl
-----------------
+##CopyTableControl
 
 The main tool for observing the status is to query the table SqlSync.CopyTableControl. This table has one row for each target table that was ever a target in a call to SqlSync.CopyTable. The columns are:
 
@@ -273,18 +271,17 @@ SELECT * FROM SqlSync.CopyTableControl
 WHERE IsOK=0 OR CountSrc != CountTrg
 ```
 
-Copy Table Log
---------------
+##Copy Table Log
 
 This is a detailed log of operations. A record is created each time data is copied from a source to target and each time data is deleted from a target. A single call to SqlSync.CopyTable may result in many records inserted to SqlSync.CopyTableLog. The columns are:
 
-  CopyTableLogID   Sequential ID (key)
-  ---------------- ------------------------------------------
-  LogDateTime      Insertion date time
-  SourceTable      Fully qualified name of source table
-  TargetTable      Fully qualified name of target table
-  OperationCode    Insert, Merge, Truncate, Delete or Error
-  RowsAffected     Number of rows copied or deleted
-  Message          Error message where applicable
-
+|Column| Description|
+|---|------------|
+|CopyTableLogID|Sequential ID (key)|
+|LogDateTime  |Insertion date time|
+|SourceTable  |Fully qualified name of source table|
+|TargetTable  |Fully qualified name of target table|
+|OperationCode|Insert, Merge, Truncate, Delete or Error|
+|RowsAffected |Number of rows copied or deleted|
+|Message      |Error message where applicable|
 
