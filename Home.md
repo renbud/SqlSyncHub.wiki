@@ -123,8 +123,11 @@ Three databases are involved:
 * The source database
 * The target database
 
-Create the SQL Sync Hub database by compiling the project and publishing to your server. The solution is a Visual Studio solution which creates a DACPAC when it is built.
-If you don't have Visual Studio you can use the SqlSyncHub.dacpac from the release folder by running  the _sqlpackage.exe_ utility specifying your server and the .dacpac file as parameters. The _sqlpackage_ utility comes with [SQL Server Data Tools](https://msdn.microsoft.com/en-us/library/mt204009.aspx)
+Create the SQL Sync Hub database by either
+- Use Management Studio to deploy SqlSyncHub.dacpac to your server. From the Databases node, right mouse and choose *Deploy Data Tier Application*.
+- Use Visual Studio. Load and build the project and publish to your server.
+- Use sqlpackage.exe utility  to deploy SqlSyncHub.dacpac to your server. The _sqlpackage_ utility comes with [SQL Server Data Tools](https://msdn.microsoft.com/en-us/library/mt204009.aspx)
+- Create an empty SqlSyncHub database and then run the *SqlSyncHub_Create0.sql* script to create the objects.
 
 (Later releases may contain a single SQL script for creation).
 
@@ -287,3 +290,9 @@ This is a detailed log of operations. A record is created each time data is copi
 |OperationCode|Insert, Merge, Truncate, Delete or Error|
 |RowsAffected |Number of rows copied or deleted|
 |Message      |Error message where applicable|
+
+# History and Maturity
+This project started at one company that has a large on-premises Microsoft Dynamics implementation and wanted a reporting database. Various types of copying mechanisms were investigated, including replication and change tracking but these are not supported for Dynamics because they require changes to the server and schema that may interfere with the product. Later another company wanted a reporting database for an Azure SQL DB instance. Again, change tracking and replication could not be used, and the Azure SQL Sync is still in preview.
+SQL Sync Hub was used at both these companies with no major problems reported.
+These databases are about 100Gb and 10Gb and about 60 tables and 200 tables are being replicated in each case.
+
