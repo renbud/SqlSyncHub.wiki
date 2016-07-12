@@ -1,9 +1,16 @@
 ## Overview
 Generally you will want to synchronise data from a SQL Server data source on a remote server.
 To access the remote data source, you need to configure a linked server on the target server.
+Create a linked server on the target server, pointing to the source server.
 
 This is typically a SQL Server or OLEDB to SQL Server linked server.
-The options in the examples below have been tested. Other options may work but have not been tested.
+
+Finally, create a linked server login for the linked server.
+The login should have privileges to read the schema and data on the source database.
+
+## Examples
+These examples show the creation of the linked server and options that have been tested.
+The creation of logins is not shown in the examples because this can be done a number of ways and is not critical to the operation of SQL Sync Hub.
 
 ### Example with Linked Server Name same as SQL Server Name
     EXEC master.dbo.sp_addlinkedserver @server = N'MYTESTSERVER', @srvproduct=N'SQL Server';
