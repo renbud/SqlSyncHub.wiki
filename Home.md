@@ -138,6 +138,7 @@ Step 3: Create the Linked Server
 
 Create a linked server on the target server, pointing to the source server.
 
+[Create a linked server](https://github.com/renbud/SqlSyncHub/wiki/CreateLinkedServer)
 Create a linked server login for the linked server. The login should have privileges to read the schema and data on the source database.
 
 Step 4: Script Table Copy
